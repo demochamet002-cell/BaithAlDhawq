@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baith Al Dhawq | Authentic Restaurant</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            gold: '#D4AF37',
+                            dark: '#0f0f0f',     
+                            brown: '#2C241B',
+                            cream: '#F5F5F5',
+                            neon: '#00eaff',
+                            red: '#ff2a2a',
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Playfair Display', 'serif'],
+                        arabic: ['Amiri', 'serif'],
+                        body: ['Lato', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gradient-gold': 'linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* --- Styles --- */
+        .text-gradient-gold {
+            background: linear-gradient(to right, #BF953F, #FBF5B7, #AA771C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #1a1814;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50%;
+            border-top-color: #D4AF37;
+            animation: spin 1s ease-in-out infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .neon-text {
+            text-shadow: 0 0 10px rgba(0, 234, 255, 0.7), 0 0 20px rgba(0, 234, 255, 0.5);
+        }
+        .pattern-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4AF37' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .whatsapp-pulse {
+            animation: pulse-green 2s infinite;
+        }
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-gray-300 font-body overflow-x-hidden">
+
+    <!-- Preloader -->
+    <div id="loader">
+        <div class="text-center">
+            <div class="spinner mx-auto mb-4"></div>
+            <h2 class="font-heading text-xl text-brand-gold tracking-widest">BAITH AL DHAWQ</h2>
+        </div>
+    </div>
+    
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/971509744501" target="_blank" class="fixed bottom-6 right-6 bg-[#25D366] text-white p-4 rounded-full shadow-lg hover:scale-110 transition duration-300 z-50 flex items-center justify-center whatsapp-pulse group">
+        <span class="absolute right-16 bg-white text-black text-xs font-bold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition duration-300 whitespace-nowrap">Chat with us!</span>
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center">
+                <a href="#" class="group flex items-center gap-3">
+                    <div class="flex flex-col">
+                        <h1 class="font-heading text-xl md:text-2xl font-bold tracking-wider text-white group-hover:text-brand-gold transition">
+                            BAITH AL <span class="text-brand-gold">DHAWQ</span>
+                        </h1>
+                        <span class="text-[10px] text-brand-gold tracking-widest uppercase">Restaurant L.L.C</span>
+                    </div>
+                </a>
+
+                <div class="hidden md:flex items-center space-x-10 text-sm font-bold tracking-widest uppercase">
+                    <a href="#home" class="hover:text-brand-gold transition duration-300">Home</a>
+                    <a href="#specials" class="hover:text-brand-gold transition duration-300">Specials</a>
+                    <a href="#menu" class="hover:text-brand-gold transition duration-300">Menu</a>
+                    <a href="#gallery" class="hover:text-brand-gold transition duration-300">Gallery</a>
+                    <a href="#location" class="hover:text-brand-gold transition duration-300">Location</a>
+                    <a href="tel:+971509744501" class="border border-brand-gold text-brand-gold px-6 py-2 hover:bg-brand-gold hover:text-brand-dark transition duration-300">
+                        Call Now
+                    </a>
+                </div>
+
+                <button onclick="toggleMenu()" class="md:hidden text-white text-2xl">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-brand-dark/95 backdrop-blur-md border-t border-white/10 text-center py-6 shadow-xl">
+            <a href="#home" onclick="toggleMenu()" class="block py-3 hover:text-brand-gold">Home</a>
+            <a href="#specials" onclick="toggleMenu()" class="block py-3 hover:text-brand-gold">Specials</a>
+            <a href="#menu" onclick="toggleMenu()" class="block py-3 hover:text-brand-gold">Menu</a>
+            <a href="#gallery" onclick="toggleMenu()" class="block py-3 hover:text-brand-gold">Gallery</a>
+            <a href="#location" onclick="toggleMenu()" class="block py-3 hover:text-brand-gold">Location</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-end pb-24 justify-center parallax" style="background-image: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.2)), url('WhatsApp Image 2025-12-08 at 5.07.01 PM.jpeg');">
+        <div class="text-center px-4 relative z-10 reveal active w-full max-w-4xl mx-auto">
+            <div class="mb-6 border-4 border-brand-neon/50 p-6 rounded-xl bg-black/40 backdrop-blur-sm shadow-[0_0_30px_rgba(0,234,255,0.2)]">
+                <h2 class="font-arabic text-4xl md:text-6xl text-white mb-2 neon-text">مطعم بيت الذوق</h2>
+                <h1 class="font-heading text-3xl md:text-5xl font-bold text-white tracking-wider neon-text uppercase">
+                    Baith Al Dhawq
+                </h1>
+                <p class="text-brand-red font-bold tracking-[0.5em] mt-2 uppercase text-sm md:text-base drop-shadow-md">Restaurant L.L.C</p>
+            </div>
+            <p class="font-body text-lg md:text-xl text-gray-200 mb-8 max-w-2xl mx-auto bg-black/50 p-2 rounded">
+                Experience the authentic taste in Fujairah. From sizzling grills to cheesy pizzas.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-6">
+                <a href="#menu" class="bg-brand-gold text-brand-dark px-10 py-4 font-bold tracking-wider hover:bg-white transition duration-300 shadow-lg">
+                    VIEW MENU
+                </a>
+                <div class="flex flex-col sm:flex-row gap-0 sm:gap-4">
+                    <a href="tel:+971509744501" class="border border-white text-white px-6 py-4 font-bold tracking-wider hover:bg-white hover:text-brand-dark transition duration-300 backdrop-blur-sm">
+                        <i class="fa-solid fa-mobile-screen mr-2"></i> 050 974 4501
+                    </a>
+                    <!-- New Landline Number from Signboard -->
+                    <a href="tel:+97192774479" class="border border-white text-white px-6 py-4 font-bold tracking-wider hover:bg-white hover:text-brand-dark transition duration-300 backdrop-blur-sm mt-4 sm:mt-0">
+                        <i class="fa-solid fa-phone mr-2"></i> 09 277 4479
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fa-solid fa-chevron-down text-white/50 text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Chef's Specials -->
+    <section id="specials" class="py-20 bg-brand-dark relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-red tracking-widest uppercase text-sm font-bold">Exclusive</span>
+                <h2 class="font-heading text-4xl md:text-5xl text-brand-gold mt-2">Chef's Specials</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                
+                <!-- Special 1: Handi Biryani (Local File) -->
+                <div class="group bg-[#1F1D1A] rounded-xl overflow-hidden shadow-lg border border-white/5 hover:border-brand-gold/50 transition duration-500 reveal">
+                    <div class="h-64 overflow-hidden relative">
+                        <!-- USER IMAGE HERE -->
+                        <img src="handi-biryani.jpg" onerror="this.src='https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&q=80'" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700" alt="Handi Biryani in Clay Pot">
+                        <div class="absolute top-4 left-4 bg-brand-red text-white text-xs font-bold px-3 py-1 rounded">MUST TRY</div>
+                    </div>
+                    <div class="p-8 text-center">
+                        <h3 class="font-heading text-2xl text-white mb-2">Handi Chicken Biryani</h3>
+                        <p class="text-gray-400 text-sm mb-4">Traditional biryani slow-cooked and served in an authentic clay pot.</p>
+                        <span class="text-brand-gold text-xl font-bold">AED 25</span>
+                    </div>
+                </div>
+
+                <!-- Special 2: Lahori Chargha (Local File) -->
+                <div class="group bg-[#1F1D1A] rounded-xl overflow-hidden shadow-lg border border-white/5 hover:border-brand-gold/50 transition duration-500 reveal" style="transition-delay: 100ms;">
+                    <div class="h-64 overflow-hidden relative">
+                         <!-- USER IMAGE HERE -->
+                        <img src="chargha.jpg" onerror="this.src='https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&q=80'" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700" alt="Lahori Chargha">
+                        <div class="absolute top-4 left-4 bg-brand-red text-white text-xs font-bold px-3 py-1 rounded">SPICY</div>
+                    </div>
+                    <div class="p-8 text-center">
+                        <h3 class="font-heading text-2xl text-white mb-2">Lahori Chargha</h3>
+                        <p class="text-gray-400 text-sm mb-4">Whole chicken marinated in yogurt and spices, deep fried to golden perfection.</p>
+                        <span class="text-brand-gold text-xl font-bold">AED 35</span>
+                    </div>
+                </div>
+
+                <!-- Special 3: Momos (Local File) -->
+                <div class="group bg-[#1F1D1A] rounded-xl overflow-hidden shadow-lg border border-white/5 hover:border-brand-gold/50 transition duration-500 reveal" style="transition-delay: 200ms;">
+                    <div class="h-64 overflow-hidden relative">
+                         <!-- USER IMAGE HERE -->
+                        <img src="momos.jpg" onerror="this.src='https://images.unsplash.com/photo-1625223007374-db56963ce0ce?auto=format&fit=crop&q=80'" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-700" alt="Momos">
+                    </div>
+                    <div class="p-8 text-center">
+                        <h3 class="font-heading text-2xl text-white mb-2">Steamed Momos</h3>
+                        <p class="text-gray-400 text-sm mb-4">Delicate dumplings served with our signature spicy chutney.</p>
+                        <span class="text-brand-gold text-xl font-bold">AED 15</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 bg-[#151310]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12 reveal">
+                <span class="text-brand-gold tracking-widest uppercase text-sm">Delicious Menu</span>
+                <h2 class="font-heading text-4xl text-white mt-2">Full Menu Cards</h2>
+                <p class="text-gray-500 mt-2 text-sm md:hidden"><i class="fa-solid fa-arrow-right mr-2"></i> Swipe horizontally to see more <i class="fa-solid fa-arrow-left ml-2"></i></p>
+                <p class="text-gray-500 mt-2 text-sm hidden md:block">Click arrows to browse menu cards</p>
+            </div>
+
+            <!-- NEW: Horizontal Scrollable Digital Menu with Arrows -->
+            <div class="relative group reveal">
+                <!-- Left Button -->
+                <button id="scrollLeftBtn" class="absolute -left-4 lg:-left-12 top-1/2 -translate-y-1/2 bg-brand-gold/90 hover:bg-brand-gold text-brand-dark w-12 h-12 rounded-full z-20 shadow-[0_0_15px_rgba(212,175,55,0.4)] backdrop-blur-sm transition-all duration-300 opacity-0 pointer-events-none hidden md:flex items-center justify-center hover:scale-110">
+                    <i class="fa-solid fa-chevron-left text-xl"></i>
+                </button>
+
+                <div id="menuScrollContainer" class="w-full overflow-x-auto pb-8 pt-4 flex gap-6 snap-x snap-mandatory no-scrollbar scroll-smooth">
+                    <!-- Deals -->
+                    <div class="min-w-[85vw] md:min-w-[400px] snap-center">
+                        <img src="Screenshot 2025-12-09 232741.jpg" class="w-full h-auto rounded-xl shadow-2xl border border-white/10 hover:border-brand-gold transition duration-300" alt="Deals Menu">
+                        <p class="text-center text-brand-gold mt-2 font-bold">Family Deals</p>
+                    </div>
+                    <!-- Pizza -->
+                    <div class="min-w-[85vw] md:min-w-[400px] snap-center">
+                        <img src="Screenshot 2025-12-09 232722.jpg" class="w-full h-auto rounded-xl shadow-2xl border border-white/10 hover:border-brand-gold transition duration-300" alt="Pizza Menu">
+                        <p class="text-center text-brand-gold mt-2 font-bold">Pizza Menu</p>
+                    </div>
+                    <!-- Burgers -->
+                    <div class="min-w-[85vw] md:min-w-[400px] snap-center">
+                        <img src="Screenshot 2025-12-09 232821.jpg" class="w-full h-auto rounded-xl shadow-2xl border border-white/10 hover:border-brand-gold transition duration-300" alt="Burger Menu">
+                        <p class="text-center text-brand-gold mt-2 font-bold">Burgers & Sandwiches</p>
+                    </div>
+                    <!-- Broast -->
+                    <div class="min-w-[85vw] md:min-w-[400px] snap-center">
+                        <img src="Screenshot 2025-12-09 232911.jpg" class="w-full h-auto rounded-xl shadow-2xl border border-white/10 hover:border-brand-gold transition duration-300" alt="Chicken Broast Menu">
+                        <p class="text-center text-brand-gold mt-2 font-bold">Chicken Broast</p>
+                    </div>
+                    <!-- Fries & Wings -->
+                    <div class="min-w-[85vw] md:min-w-[400px] snap-center">
+                        <img src="Screenshot 2025-12-09 232756.jpg" class="w-full h-auto rounded-xl shadow-2xl border border-white/10 hover:border-brand-gold transition duration-300" alt="Fries and Wings Menu">
+                        <p class="text-center text-brand-gold mt-2 font-bold">Fries & Wings</p>
+                    </div>
+                     <!-- Paratha -->
+                     <div class="min-w-[85vw] md:min-w-[400px] snap-center">
+                        <img src="Screenshot 2025-12-09 232809.jpg" class="w-full h-auto rounded-xl shadow-2xl border border-white/10 hover:border-brand-gold transition duration-300" alt="Paratha Rolls Menu">
+                        <p class="text-center text-brand-gold mt-2 font-bold">Paratha Rolls & Chats</p>
+                    </div>
+                     <!-- Juices -->
+                     <div class="min-w-[85vw] md:min-w-[400px] snap-center">
+                        <img src="Screenshot 2025-12-09 232859.jpg" class="w-full h-auto rounded-xl shadow-2xl border border-white/10 hover:border-brand-gold transition duration-300" alt="Fresh Juices Menu">
+                        <p class="text-center text-brand-gold mt-2 font-bold">Fresh Juices</p>
+                    </div>
+                     <!-- Mojito -->
+                     <div class="min-w-[85vw] md:min-w-[400px] snap-center">
+                        <img src="Screenshot 2025-12-09 232846.jpg" class="w-full h-auto rounded-xl shadow-2xl border border-white/10 hover:border-brand-gold transition duration-300" alt="Mojito Menu">
+                        <p class="text-center text-brand-gold mt-2 font-bold">Mojito & Lassi</p>
+                    </div>
+                </div>
+
+                <!-- Right Button -->
+                <button id="scrollRightBtn" class="absolute -right-4 lg:-right-12 top-1/2 -translate-y-1/2 bg-brand-gold/90 hover:bg-brand-gold text-brand-dark w-12 h-12 rounded-full z-20 shadow-[0_0_15px_rgba(212,175,55,0.4)] backdrop-blur-sm transition-all duration-300 opacity-0 pointer-events-none hidden md:flex items-center justify-center hover:scale-110">
+                    <i class="fa-solid fa-chevron-right text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Existing Text Menu (Optional - kept for quick reading) -->
+            <div class="grid md:grid-cols-2 gap-12 mt-12 border-t border-white/10 pt-12">
+                <div class="reveal">
+                    <h3 class="text-2xl font-heading text-brand-gold border-b border-gray-800 pb-4 mb-6"><i class="fa-solid fa-pizza-slice mr-2"></i> Quick Bites</h3>
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-start group">
+                            <div><h4 class="text-white font-bold">Extreme / Alfredo Pizza</h4><p class="text-gray-500 text-xs">Creamy or Loaded</p></div>
+                            <div class="text-right"><span class="block text-brand-gold font-bold">AED 18</span><span class="text-[10px] text-gray-500 uppercase">Small</span></div>
+                        </div>
+                        <div class="flex justify-between items-start group">
+                            <div><h4 class="text-white font-bold">Tikka / Fajita Pizza</h4><p class="text-gray-500 text-xs">Spicy Chicken</p></div>
+                            <div class="text-right"><span class="block text-brand-gold font-bold">AED 28</span><span class="text-[10px] text-gray-500 uppercase">Medium</span></div>
+                        </div>
+                        <div class="flex justify-between items-start group">
+                            <div><h4 class="text-white font-bold">Ranchstar / Veg</h4><p class="text-gray-500 text-xs">Garden Fresh</p></div>
+                            <div class="text-right"><span class="block text-brand-gold font-bold">AED 35</span><span class="text-[10px] text-gray-500 uppercase">Large</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reveal" style="transition-delay: 100ms;">
+                    <h3 class="text-2xl font-heading text-brand-gold border-b border-gray-800 pb-4 mb-6"><i class="fa-solid fa-burger mr-2"></i> Burgers & Sandwiches</h3>
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-center group"><h4 class="text-white font-bold">Zinger Burger (Crispy)</h4><span class="text-brand-gold font-bold">AED 10</span></div>
+                        <div class="flex justify-between items-center group"><h4 class="text-white font-bold">Beef Smash Burger</h4><span class="text-brand-gold font-bold">AED 22</span></div>
+                        <div class="flex justify-between items-center group"><h4 class="text-white font-bold">Chicken BBQ Burger</h4><span class="text-brand-gold font-bold">AED 8</span></div>
+                        <div class="flex justify-between items-center group"><h4 class="text-white font-bold">Special Club Sandwich</h4><span class="text-brand-gold font-bold">AED 15</span></div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-[#12100e] pattern-overlay relative">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div class="grid grid-cols-2 gap-4 reveal">
+                <div class="h-64 bg-gray-800 rounded-lg overflow-hidden relative group shadow-2xl border border-brand-gold/20">
+                    <img src="20251208_155215.jpg" alt="Heritage" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition duration-500 hover:scale-110">
+                </div>
+                <div class="h-64 bg-gray-800 rounded-lg overflow-hidden relative group translate-y-8 shadow-2xl border border-brand-gold/20">
+                    <img src="20251208_155436.jpg" alt="Dining" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition duration-500 hover:scale-110">
+                </div>
+            </div>
+            <div class="reveal">
+                <span class="text-brand-gold tracking-widest uppercase text-sm font-bold">Our Heritage</span>
+                <h2 class="font-heading text-4xl md:text-5xl text-white mt-3 mb-6">Authentic Flavors, <br>Unforgettable Memories.</h2>
+                <div class="w-20 h-0.5 bg-brand-gold mb-8"></div>
+                <p class="text-gray-400 leading-relaxed mb-6">
+                    Nestled in the Aisha Building in New Skamkam, <span class="text-brand-gold">Baith Al Dhawq</span> invites you to a world where tradition meets comfort.
+                </p>
+                <div class="flex items-center gap-4">
+                    <div class="text-center">
+                        <span class="block text-3xl font-heading text-brand-gold">2023</span>
+                        <span class="text-xs uppercase tracking-widest text-gray-500">Est.</span>
+                    </div>
+                    <div class="h-10 w-px bg-gray-700"></div>
+                    <div class="text-center">
+                        <span class="block text-3xl font-heading text-brand-gold">4.8</span>
+                        <span class="text-xs uppercase tracking-widest text-gray-500">Rating</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-black">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12 reveal">
+                <span class="text-brand-gold tracking-widest uppercase text-sm">Our Atmosphere</span>
+                <h2 class="font-heading text-4xl text-white mt-2">Dine with a View</h2>
+            </div>
+            <!-- Grid Layout -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Large Mural Image -->
+                <div class="lg:col-span-2 row-span-2 relative group overflow-hidden rounded-xl reveal">
+                    <img src="20251208_155050.jpg" alt="Artistic Mural" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
+                        <p class="text-brand-gold font-bold text-xl">Cultural Artistry</p>
+                    </div>
+                </div>
+                <!-- Mountain View -->
+                <div class="relative group overflow-hidden rounded-xl h-64 reveal">
+                    <img src="20251208_155009.jpg" alt="Mountain View" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-black/40 hover:bg-transparent transition duration-300"></div>
+                </div>
+                <!-- Cozy Corner -->
+                <div class="relative group overflow-hidden rounded-xl h-64 reveal">
+                    <img src="20251208_155712.jpg" alt="Cozy Corner" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                </div>
+                <!-- Exterior Details -->
+                <div class="lg:col-span-1 relative group overflow-hidden rounded-xl h-64 reveal">
+                    <img src="WhatsApp Image 2025-12-08 at 5.38.53 PM.jpeg" alt="Exterior Details" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Banner -->
+    <section class="py-16 bg-brand-gold relative overflow-hidden">
+        <div class="absolute inset-0 bg-black/10"></div>
+        <div class="max-w-6xl mx-auto px-6 relative z-10 text-center text-brand-dark">
+            <h2 class="font-heading text-3xl md:text-4xl font-bold mb-4">Hungry? Order Now!</h2>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="tel:+971509744501" class="bg-brand-dark text-brand-gold px-8 py-3 rounded shadow-xl hover:bg-black transition duration-300 font-bold text-xl">
+                    <i class="fa-solid fa-mobile-screen mr-2"></i> 050 974 4501
+                </a>
+                <a href="tel:+97192774479" class="bg-brand-dark text-brand-gold px-8 py-3 rounded shadow-xl hover:bg-black transition duration-300 font-bold text-xl">
+                    <i class="fa-solid fa-phone mr-2"></i> 09 277 4479
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="location" class="bg-black text-white pt-20 pb-10 border-t border-gray-900">
+        <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-12 mb-16">
+            <div>
+                <h2 class="font-heading text-2xl font-bold text-brand-gold mb-4">BAITH AL DHAWQ</h2>
+                <p class="text-gray-500 text-sm leading-relaxed">The House of Taste in Fujairah.</p>
+                <div class="mt-4"><a href="https://share.google/pHWgKxI7CywBDJdpa" target="_blank" class="text-sm text-brand-gold hover:text-white underline"><i class="fa-solid fa-map mr-2"></i>Get Directions</a></div>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold mb-4">Contact</h3>
+                <ul class="space-y-3 text-gray-500 text-sm">
+                    <li class="flex items-start"><i class="fa-solid fa-location-dot mt-1 w-6 text-brand-gold"></i> Aisha Building, New Skamkam, Fujairah</li>
+                    <li class="flex items-center"><i class="fa-solid fa-mobile-screen w-6 text-brand-gold"></i> 050 974 4501</li>
+                    <li class="flex items-center"><i class="fa-solid fa-phone w-6 text-brand-gold"></i> 09 277 4479</li>
+                    <li class="flex items-center"><i class="fa-solid fa-envelope w-6 text-brand-gold"></i> baithaldhawqrestaurant@gmail.com</li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-lg font-bold mb-4">Quick Links</h3>
+                <div class="flex flex-col space-y-2 text-gray-500 text-sm">
+                    <a href="#home" class="hover:text-brand-gold transition">Home</a>
+                    <a href="#specials" class="hover:text-brand-gold transition">Specials</a>
+                    <a href="#menu" class="hover:text-brand-gold transition">Menu</a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto px-6 pt-8 border-t border-gray-900 text-center text-xs text-gray-600">
+            &copy; <span id="year"></span> Baith Al Dhawq Restaurant L.L.C. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            loader.style.opacity = '0';
+            setTimeout(() => { loader.style.display = 'none'; }, 500);
+        });
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-brand-dark', 'shadow-lg', 'py-2');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.remove('bg-brand-dark', 'shadow-lg', 'py-2');
+                navbar.classList.add('py-4');
+            }
+        });
+
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) { entry.target.classList.add('active'); }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => { observer.observe(el); });
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Horizontal Scroll Logic for Desktop
+        const scrollContainer = document.getElementById('menuScrollContainer');
+        const leftBtn = document.getElementById('scrollLeftBtn');
+        const rightBtn = document.getElementById('scrollRightBtn');
+
+        if (scrollContainer && leftBtn && rightBtn) {
+            const updateButtons = () => {
+                // Check if scrolled to start
+                const isStart = scrollContainer.scrollLeft <= 0;
+                // Check if scrolled to end (with 2px tolerance)
+                const isEnd = Math.ceil(scrollContainer.scrollLeft + scrollContainer.clientWidth) >= scrollContainer.scrollWidth - 2;
+
+                if (isStart) {
+                    leftBtn.classList.add('opacity-0', 'pointer-events-none');
+                } else {
+                    leftBtn.classList.remove('opacity-0', 'pointer-events-none');
+                }
+
+                if (isEnd) {
+                    rightBtn.classList.add('opacity-0', 'pointer-events-none');
+                } else {
+                    rightBtn.classList.remove('opacity-0', 'pointer-events-none');
+                }
+            };
+
+            leftBtn.addEventListener('click', () => {
+                scrollContainer.scrollBy({ left: -400, behavior: 'smooth' });
+            });
+
+            rightBtn.addEventListener('click', () => {
+                scrollContainer.scrollBy({ left: 400, behavior: 'smooth' });
+            });
+
+            scrollContainer.addEventListener('scroll', updateButtons);
+            window.addEventListener('resize', updateButtons);
+            
+            // Initial check after a slight delay to ensure layout is ready
+            setTimeout(updateButtons, 100);
+        }
+    </script>
+</body>
+</html>
